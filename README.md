@@ -95,6 +95,12 @@ Currently, pasting from clipboard is done at runtime with `wl-paste` and `xclip`
 sudo apt install scdoc wayland-protocols libcairo-dev libpango1.0-dev libxkbcommon-dev libwayland-dev
 ```
 
+#### openSUSE
+
+```sh
+sudo zypper install scdoc wayland-protocols-devel cairo-devel pango-devel libxkbcommon-devel wayland-devel
+```
+
 ## Environment variables
 
 | Variable         | Description                             | Value                |
