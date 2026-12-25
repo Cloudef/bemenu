@@ -31,8 +31,11 @@ wait_for_events(struct wayland *wayland) {
         return false;
 
     struct epoll_event ep[16];
-    uint32_t num = epoll_wait(efd, ep, 16, -1);
-    for (uint32_t i = 0; i < num; ++i) {
+    int num;
+    do {
+        num = epoll_wait(efd, ep, 16, -1);
+    } while (num < 0 && errno == EINTR);
+    for (int i = 0; i < num; ++i) {
         if (ep[i].data.ptr == &wayland->fds.display) {
             if (ep[i].events & EPOLLERR || ep[i].events & EPOLLHUP ||
                ((ep[i].events & EPOLLIN) && wl_display_dispatch(wayland->display) < 0))
